@@ -2,10 +2,10 @@ import numpy as np
 from scipy.integrate import solve_ivp
 import matplotlib.pyplot as plt
 
-kI = [2, 4, 6]
+kI = 4
 KI = 1e5
 lambdaI = 0.2
-kR = 0.1
+kR = [0.05, 0.1, 0.2]
 KR = 4e7
 lambdaR = 8e-4
 gamma = 0.4
@@ -36,8 +36,8 @@ final_Ai_high = []
 plt.figure(figsize=(9, 6))
 
 count = 0
-for i in kI:
-    kI = i
+for i in kR:
+    kR = i
     final_Ai_low = []
     for j in Ae_values:
         count += 1
@@ -54,12 +54,12 @@ for i in kI:
     plt.plot(
         Ae_values,
         final_Ai_low,
-        label=f"kI = {i}"
+        label=f"kR = {i}"
     )
 
 plt.xlabel("External AHL concentration (Ae)")
 plt.ylabel("Final intracellular AHL concentration (Ai)")
-plt.title("Effect of kI on the activation threshold")
+plt.title("Effect of kR on the activation threshold")
 plt.legend()
 plt.grid()
 plt.show()
