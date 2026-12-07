@@ -23,10 +23,17 @@ def model(t, y, Ae):
 print(model((0,100000), [0,0], 50))
 
 y0 = [0, 0]
-Ae = 65  # 65 middle point
+Ae = 75  # 65 middle point
 t_span = (0, 100000)
 t_eval=np.linspace(t_span[0], t_span[1], 1000)
 
+Ae_values = np.linspace(0, 100, 101)
+
+low_y = [0, 0]
+high_y = [0, 500]
+
+final_Ai_low = []
+final_Ai_high = []
 
 solution = solve_ivp(
     model,
