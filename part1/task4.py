@@ -7,9 +7,9 @@ KI = 1e5
 lambdaI = 0.2
 kR = 0.1
 KR = 4e7
-lambdaR = [4e-4, 8e-4, 16e-4]
+lambdaR = 8e-4
 gamma = 0.4
-delta = 2e-4
+delta = [1e-4, 2e-4, 4e-4]
 
 def model(t, y, Ae):
     Ai, R = y
@@ -36,8 +36,8 @@ final_Ai_high = []
 plt.figure(figsize=(9, 6))
 
 count = 0
-for i in lambdaR:
-    lambdaR = i
+for i in delta:
+    delta = i
     final_Ai_low = []
     for j in Ae_values:
         count += 1
@@ -54,12 +54,12 @@ for i in lambdaR:
     plt.plot(
         Ae_values,
         final_Ai_low,
-        label=f"lambdaR = {i}"
+        label=f"delta = {i}"
     )
 
 plt.xlabel("External AHL concentration (Ae)")
 plt.ylabel("Final intracellular AHL concentration (Ai)")
-plt.title("Effect of lambdaR on the activation threshold")
+plt.title("Effect of delta on the activation threshold")
 plt.legend()
 plt.grid()
 plt.show()
