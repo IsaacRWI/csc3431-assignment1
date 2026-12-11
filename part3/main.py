@@ -13,15 +13,29 @@ trn = pd.read_csv("p_putida_precise321_trn.csv")
 
 expression = expression.set_index("gene_id")
 ex = expression.T
-print(ex.shape)
+# print(ex.shape)
 samples = samples.set_index("unique_identifier")
 samples = samples.loc[ex.index]
-print(samples.shape)
+# print(samples.shape)
 
 groups = (
-    samples["project_name"].astype(str)
+    samples["project_name"].astype(str)   # grouping samples by project and condition so they arent split between training and testing
     + "_" +
     samples["condition"].astype(str)
 )
 
+gene_variance = ex.var(axis=0)
+variance_threshold = gene_variance.quantile(0.10)
+
+ex_filtered = ex.loc[:, gene_variance >= variance_threshold]
+
+scaler = StandardScaler()
+ex_scaled = pd.DataFrame(
+    scaler.fit_transform(ex_filtered),
+    index = ex_filtered.index,
+    columns = ex_filtered.columns
+)
+
+# print(ex_scaled.mean().mean())
+# print(ex_scaled.std().mean())
 
