@@ -7,6 +7,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
+from sklearn.metrics import adjusted_rand_score
 
 expression = pd.read_csv("p_putida_precise321_expression.csv")
 genes = pd.read_csv("p_putida_gene_info.csv")
@@ -60,11 +61,40 @@ cumulative_variance = np.cumsum(explained_variance)
 pca_80 = PCA(n_components=0.8)
 ex_pca_80 = pca_80.fit_transform(ex_scaled)
 
-print(ex_pca_80.shape)
-print("Components:", pca_80.n_components)
-print("Variance retained:", pca_80.explained_variance_ratio_.sum())
+# print(ex_pca_80.shape)
+# print("Components:", pca_80.n_components)
+# print("Variance retained:", pca_80.explained_variance_ratio_.sum())
 
 
+# kmean clustering
+inertias = []
+silhouette_scores = []
 
+K = range(2, 11)
 
+for k in K:
+    km = KMeans(n_clusters=k, random_state=42, n_init=20)
 
+    labels = km.fit_predict(ex_pca_80)
+
+    inertias.append(km.inertia_)
+    silhouette_scores.append(silhouette_score(ex_pca_80, labels))
+
+"""for k in [4, 10]:
+    km = KMeans(n_clusters=k, random_state=42, n_init=20)
+    labels = km.fit_predict(ex_pca_80)
+
+    print(f"\nCluster sizes for k={k}:")
+    print(pd.Series(labels).value_counts().sort_index())
+"""
+
+km = KMeans(n_clusters=4, random_state=42, n_init=20)
+baseline_labels = km.fit_predict(ex_pca_80)
+seeds = [1, 10, 20, 50, 100]
+for seed in seeds:
+    km = KMeans(n_clusters=4, random_state=seed, n_init=20)
+    new_labels = km.fit_predict(ex_pca_80)
+
+    ari = adjusted_rand_score(baseline_labels, new_labels)
+
+    print(f"Seed {seed}: ARI = {ari:.4f}")
