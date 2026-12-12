@@ -5,6 +5,8 @@ import seaborn as sns
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
 
 expression = pd.read_csv("p_putida_precise321_expression.csv")
 genes = pd.read_csv("p_putida_gene_info.csv")
@@ -41,12 +43,28 @@ ex_scaled = pd.DataFrame(
 
 pca = PCA()
 ex_pca = pca.fit_transform(ex_scaled)
-print(ex_pca.shape)
+# print(ex_pca.shape)
 
 explained_variance = pca.explained_variance_ratio_
 
-print(explained_variance[:10])
+# print(explained_variance[:10])
 
 cumulative_variance = np.cumsum(explained_variance)
 
-print(cumulative_variance[:10])
+# print(cumulative_variance[:10])
+
+# print("Number of projects:", samples["project_name"].nunique())
+
+# print(samples["project_name"].value_counts())
+
+pca_80 = PCA(n_components=0.8)
+ex_pca_80 = pca_80.fit_transform(ex_scaled)
+
+print(ex_pca_80.shape)
+print("Components:", pca_80.n_components)
+print("Variance retained:", pca_80.explained_variance_ratio_.sum())
+
+
+
+
+
