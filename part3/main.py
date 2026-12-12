@@ -8,6 +8,7 @@ from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 from sklearn.metrics import adjusted_rand_score
+from sklearn.cluster import AgglomerativeClustering
 
 expression = pd.read_csv("p_putida_precise321_expression.csv")
 genes = pd.read_csv("p_putida_gene_info.csv")
@@ -98,3 +99,97 @@ for seed in seeds:
     ari = adjusted_rand_score(baseline_labels, new_labels)
 
     print(f"Seed {seed}: ARI = {ari:.4f}")
+
+baseline_km = KMeans(
+    n_clusters=4,
+    random_state=42,
+    n_init=20
+)
+"""
+baseline_labels = baseline_km.fit_predict(ex_pca_80)
+
+resampling_scores = []
+
+for seed in [1, 10, 20, 50, 100]:
+
+    rng = np.random.default_rng(seed)
+
+    # Randomly select 80% of samples
+    indices = rng.choice(
+        len(ex_pca_80),
+        size=int(len(ex_pca_80) * 0.8),
+        replace=False
+    )
+
+    # Cluster the selected samples
+    km = KMeans(
+        n_clusters=4,
+        random_state=42,
+        n_init=20
+    )
+
+    resampled_labels = km.fit_predict(ex_pca_80[indices])
+
+    # Compare against the baseline assignments
+    ari = adjusted_rand_score(
+        baseline_labels[indices],
+        resampled_labels
+    )
+
+    resampling_scores.append(ari)
+
+    # print(f"Seed {seed}: ARI = {ari:.4f}")
+
+# print("Mean resampling ARI:", np.mean(resampling_scores))"""
+
+baseline_agg = AgglomerativeClustering(
+    n_clusters=4,
+    linkage="ward"
+)
+
+baseline_agg_labels = baseline_agg.fit_predict(ex_pca_80)
+
+kmeans_silhouette = silhouette_score(
+    ex_pca_80,
+    baseline_labels
+)
+
+agg_silhouette = silhouette_score(
+    ex_pca_80,
+    baseline_agg_labels
+)
+
+print("K-Means silhouette:", kmeans_silhouette)
+print("Agglomerative silhouette:", agg_silhouette)
+
+fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+
+# K-Means
+axes[0].scatter(
+    ex_pca[:, 0],
+    ex_pca[:, 1],
+    c=baseline_labels,
+    cmap="tab10",
+    s=35,
+    alpha=0.8
+)
+axes[0].set_title("K-Means Clustering (k=4)")
+axes[0].set_xlabel("PC1")
+axes[0].set_ylabel("PC2")
+
+# Agglomerative
+axes[1].scatter(
+    ex_pca[:, 0],
+    ex_pca[:, 1],
+    c=baseline_agg_labels,
+    cmap="tab10",
+    s=35,
+    alpha=0.8
+)
+
+axes[1].set_title("Agglomerative Clustering (k=4)")
+axes[1].set_xlabel("PC1")
+axes[1].set_ylabel("PC2")
+
+plt.tight_layout()
+plt.show()
