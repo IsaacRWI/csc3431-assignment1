@@ -39,3 +39,14 @@ ex_scaled = pd.DataFrame(
 # print(ex_scaled.mean().mean())
 # print(ex_scaled.std().mean())
 
+pca = PCA()
+ex_pca = pca.fit_transform(ex_scaled)
+print(ex_pca.shape)
+
+explained_variance = pca.explained_variance_ratio_
+
+print(explained_variance[:10])
+
+cumulative_variance = np.cumsum(explained_variance)
+
+print(cumulative_variance[:10])
