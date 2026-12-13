@@ -441,6 +441,8 @@ for fold, (train_idx, test_idx) in enumerate(outer_splits, 1):
     print(comparison.groupby("method")[metrics].mean().round(4))
 """
 
+# random forrest with no feature selection
+"""
 rf_all_results = []
 
 for fold, (train_idx, test_idx) in enumerate(outer_splits, 1):
@@ -510,3 +512,4 @@ print(rf_all_results_df[
         ["accuracy", "balanced_accuracy", "precision_macro",
         "recall_macro", "f1_macro"]
         ].mean())
+"""
