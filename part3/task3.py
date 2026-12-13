@@ -94,16 +94,70 @@ baseline_km = KMeans(
 
 clustered_samples = samples.copy()
 clustered_samples["cluster"] = baseline_labels
+"""
+for cluster in sorted(clustered_samples["cluster"].unique()):
 
-project_distribution = pd.crosstab(
-    clustered_samples["cluster"],
-    clustered_samples["project_name"]
+    print(f"\nCluster {cluster}")
+
+    project_counts = (
+        clustered_samples[
+            clustered_samples["cluster"] == cluster
+        ]["project_name"]
+        .value_counts()
+    )
+
+    # print(project_counts.head(10))"""
+
+'''for cluster in sorted(clustered_samples["cluster"].unique()):
+
+    print(f"\nCluster {cluster}")
+
+    condition_counts = (
+        clustered_samples[
+            clustered_samples["cluster"] == cluster
+        ]["condition"]
+        .value_counts()
+    )'''
+
+    #print(condition_counts.head(10))
+
+
+# print(genes.columns)
+# print(genes.head())
+# print(genes.columns.tolist())
+# print(genes.head().to_string())
+for cluster in sorted(np.unique(baseline_labels)):
+
+    cluster_samples = ex_scaled.iloc[baseline_labels == cluster]
+    other_samples = ex_scaled.iloc[baseline_labels != cluster]
+
+    cluster_mean = cluster_samples.mean()
+    other_mean = other_samples.mean()
+
+    difference = cluster_mean - other_mean
+
+    top_genes = difference.sort_values(ascending=False).head(10)
+
+    result = genes.set_index("gene_id").loc[top_genes.index].copy()
+    result["expression_difference"] = top_genes
+
+    print(f"\n{'='*60}")
+    print(f"CLUSTER {cluster} — TOP 10 CHARACTERISTIC GENES")
+    print(f"{'='*60}")
+
+    print(result[
+        ["gene_name", "gene_product", "cog", "expression_difference"]
+    ].to_string())
+
+replicate_check = pd.crosstab(
+    [clustered_samples["project_name"],
+     clustered_samples["condition"]],
+    clustered_samples["cluster"]
 )
 
-print(project_distribution)
-condition_distribution = pd.crosstab(
-    clustered_samples["cluster"],
-    clustered_samples["condition"]
-)
 
-print(condition_distribution)
+split_replicates = replicate_check[
+    (replicate_check > 0).sum(axis=1) > 1
+]
+
+print(split_replicates.to_string())
