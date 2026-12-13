@@ -1,0 +1,4 @@
+fold,accuracy,balanced_accuracy,precision_macro,recall_macro,f1_macro,best_params
+1,0.8952380952380953,0.6339285714285714,0.6633221850613155,0.6339285714285714,0.6452907658790012,"{'classifier__max_depth': 10, 'classifier__min_samples_leaf': 1, 'feature_selection__estimator__alpha': 1.0}"
+2,0.9166666666666666,0.6631868131868132,0.6727272727272727,0.6631868131868132,0.666511430133436,"{'classifier__max_depth': 10, 'classifier__min_samples_leaf': 2, 'feature_selection__estimator__alpha': 10.0}"
+3,0.9722222222222222,0.8671875,0.8543650793650794,0.8671875,0.860473798533804,"{'classifier__max_depth': 10, 'classifier__min_samples_leaf': 2, 'feature_selection__estimator__alpha': 1.0}"

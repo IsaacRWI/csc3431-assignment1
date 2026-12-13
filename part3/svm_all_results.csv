@@ -1,0 +1,4 @@
+fold,accuracy,balanced_accuracy,precision_macro,recall_macro,f1_macro,best_params
+1,1.0,1.0,1.0,1.0,1.0,"{'classifier__C': 0.1, 'classifier__kernel': 'linear'}"
+2,0.9722222222222222,0.7423076923076923,0.7294270833333334,0.7423076923076923,0.7355653568564555,"{'classifier__C': 0.1, 'classifier__kernel': 'linear'}"
+3,0.8796296296296297,0.6969866071428572,0.6296296296296297,0.6969866071428572,0.6425648850326039,"{'classifier__C': 0.1, 'classifier__kernel': 'rbf'}"
