@@ -287,7 +287,7 @@ scoring = "f1_macro"  # select highest f1macro
 
 
 # anova cross validation tests with random forest
-
+"""
 anova_results = []
 
 for fold, (train_idx, test_idx) in enumerate(outer_splits, 1):
@@ -439,3 +439,74 @@ for fold, (train_idx, test_idx) in enumerate(outer_splits, 1):
 
     print("\nMean performance:")
     print(comparison.groupby("method")[metrics].mean().round(4))
+"""
+
+rf_all_results = []
+
+for fold, (train_idx, test_idx) in enumerate(outer_splits, 1):
+
+    print(f"\nOuter fold {fold}")
+
+    # Split outer training and test data
+    X_train = x.iloc[train_idx]
+    y_train = np.asarray(y)[train_idx]
+    X_test = x.iloc[test_idx]
+    y_test = np.asarray(y)[test_idx]
+    groups_train = groups.iloc[train_idx]
+
+    # Create inner grouped CV splits
+    inner_cv = StratifiedGroupKFold(
+        n_splits=2,
+        shuffle=True,
+        random_state=42
+    )
+
+    inner_splits = list(
+        inner_cv.split(X_train, y_train, groups_train)
+    )
+
+    # Tune Random Forest using inner CV
+    search = GridSearchCV(
+        estimator=rf_all,
+        param_grid=rf_all_param_grid,
+        scoring=scoring,
+        cv=inner_splits,
+        n_jobs=-1
+    )
+
+    search.fit(X_train, y_train)
+
+    # Evaluate on untouched outer test data
+    predictions = search.predict(X_test)
+
+    rf_all_results.append({
+        "fold": fold,
+        "accuracy": accuracy_score(y_test, predictions),
+        "balanced_accuracy": balanced_accuracy_score(y_test, predictions),
+        "precision_macro": precision_score(
+            y_test, predictions, average="macro", zero_division=0
+        ),
+        "recall_macro": recall_score(
+            y_test, predictions, average="macro", zero_division=0
+        ),
+        "f1_macro": f1_score(
+            y_test, predictions, average="macro", zero_division=0
+        ),
+        "best_params": search.best_params_
+    })
+
+    print("Best parameters:", search.best_params_)
+    print("Macro F1:", f1_score(
+        y_test, predictions, average="macro", zero_division=0
+    ))
+
+rf_all_results_df = pd.DataFrame(rf_all_results)
+
+rf_all_results_df.to_csv("rf_all_results.csv", index=False)
+
+print(rf_all_results_df)
+print("\nMean performance:")
+print(rf_all_results_df[
+        ["accuracy", "balanced_accuracy", "precision_macro",
+        "recall_macro", "f1_macro"]
+        ].mean())
