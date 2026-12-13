@@ -94,7 +94,7 @@ baseline_km = KMeans(
 
 clustered_samples = samples.copy()
 clustered_samples["cluster"] = baseline_labels
-"""
+
 for cluster in sorted(clustered_samples["cluster"].unique()):
 
     print(f"\nCluster {cluster}")
@@ -106,9 +106,9 @@ for cluster in sorted(clustered_samples["cluster"].unique()):
         .value_counts()
     )
 
-    # print(project_counts.head(10))"""
+    print(project_counts.head(10))
 
-'''for cluster in sorted(clustered_samples["cluster"].unique()):
+for cluster in sorted(clustered_samples["cluster"].unique()):
 
     print(f"\nCluster {cluster}")
 
@@ -117,7 +117,7 @@ for cluster in sorted(clustered_samples["cluster"].unique()):
             clustered_samples["cluster"] == cluster
         ]["condition"]
         .value_counts()
-    )'''
+    )
 
     #print(condition_counts.head(10))
 
