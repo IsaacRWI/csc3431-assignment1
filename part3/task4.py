@@ -112,7 +112,7 @@ outer_cv = StratifiedGroupKFold(
 )
 
 # cross validation to check for conditions being in both training and testign
-"""for fold, (train_idx, test_idx) in enumerate(
+for fold, (train_idx, test_idx) in enumerate(
     outer_cv.split(x, y, groups), start=1
 ):
     print(f"\nFold {fold}")
@@ -130,7 +130,7 @@ outer_cv = StratifiedGroupKFold(
     test_groups = set(groups.iloc[test_idx])
 
     print("Groups overlapping:",
-          len(train_groups.intersection(test_groups)))"""
+          len(train_groups.intersection(test_groups)))
 
 # anova selector
 anova_selector = SelectKBest(
@@ -151,7 +151,7 @@ y_test = np.asarray(y)[test_idx]
 anova_selector.fit(x_train, y_train)
 
 selected_genes = x.columns[anova_selector.get_support()]
-"""
+
 print("Number of selected genes:", len(selected_genes))
 print(selected_genes.tolist())
 
@@ -164,9 +164,9 @@ print(
         ["gene_id", "gene_name", "gene_product"]
     ].to_string(index=False)
 )
-"""
 
-"""
+
+
 l1_selector = SelectFromModel(
     LogisticRegression(
         solver="saga",
@@ -193,7 +193,7 @@ print(
         ["gene_id", "gene_name", "gene_product"]
     ].to_string(index=False)
 )
-"""
+
 rf = RandomForestClassifier(
     n_estimators=200,
     random_state=42,
@@ -287,7 +287,7 @@ scoring = "f1_macro"  # select highest f1macro
 
 
 # anova cross validation tests with random forest
-"""
+
 anova_results = []
 
 for fold, (train_idx, test_idx) in enumerate(outer_splits, 1):
@@ -439,10 +439,10 @@ for fold, (train_idx, test_idx) in enumerate(outer_splits, 1):
 
     print("\nMean performance:")
     print(comparison.groupby("method")[metrics].mean().round(4))
-"""
+
 
 # random forrest with no feature selection
-"""
+
 rf_all_results = []
 
 for fold, (train_idx, test_idx) in enumerate(outer_splits, 1):
@@ -512,4 +512,4 @@ print(rf_all_results_df[
         ["accuracy", "balanced_accuracy", "precision_macro",
         "recall_macro", "f1_macro"]
         ].mean())
-"""
+

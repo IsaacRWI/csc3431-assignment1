@@ -203,8 +203,8 @@ svm_all_param_grid = {
 
 scoring = "f1_macro"  # select highest f1macro
 
-"""
-# anova cross validation tests with random forest
+
+# anova cross validation tests with svm
 l1_svm_results = []
 
 for fold, (train_idx, test_idx) in enumerate(outer_splits, 1):
@@ -277,7 +277,7 @@ print(l1_svm_results_df[
 ].mean())
 
 # random forrest with no feature selection
-"""
+
 """
 rf_all_results = []
 
@@ -352,7 +352,7 @@ print(rf_all_results_df[
 
 
 #svm with no feature selection
-"""
+
 svm_all_results = []
 
 for fold, (train_idx, test_idx) in enumerate(outer_splits, 1):
@@ -419,4 +419,3 @@ print(svm_all_results_df[
     ["accuracy", "balanced_accuracy", "precision_macro",
      "recall_macro", "f1_macro"]
 ].mean())
-"""
