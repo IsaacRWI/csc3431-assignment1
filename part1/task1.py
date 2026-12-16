@@ -20,12 +20,19 @@ def model(t, y, Ae):
 
     return [dAi_dt, dR_dt]
 
+def equilibrium(t, y, Ae):
+    derivatives = model(t, y, Ae)
+    tolerance = 1e-5
+    return max(abs(derivatives[0]), abs(derivatives[1])) - tolerance
+
+equilibrium.terminal = True
+equilibrium.direction = -1
+
 print(model((0,100000), [0,0], 50))
 
 y0 = [0, 0]
-Ae = 75  # 65 middle point
-t_span = (0, 100000)
-t_eval=np.linspace(t_span[0], t_span[1], 1000)
+Ae = 64  # above 63 will trigger
+t_span = (0, 10000000)
 
 Ae_values = np.linspace(0, 100, 101)
 
@@ -40,8 +47,11 @@ solution = solve_ivp(
     t_span,
     y0,
     args=(Ae,),
-    t_eval=t_eval
+    events=equilibrium,
+    rtol=1e-9,
+    atol=1e-11
 )
+print("Equilibrium value:", equilibrium(solution.t[-1], solution.y[:, -1], Ae))
 
 print(solution)
 
@@ -53,6 +63,6 @@ plt.plot(time, R)
 
 plt.xlabel("Time (seconds)")
 plt.ylabel("LuxR concentration")
-plt.title("LuxR concentration over time")
+plt.title(f"LuxR concentration over time (Ae={Ae}m/cell)")
 
 plt.show()
